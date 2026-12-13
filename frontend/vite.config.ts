@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   server: {
-    // Same origin as the Django API in dev, so session and CSRF cookies just work.
+    // Same origin as the FastAPI backend in dev, so session and CSRF cookies just work.
     proxy: { '/api': 'http://127.0.0.1:8000' },
   },
 })
