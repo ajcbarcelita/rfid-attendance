@@ -26,6 +26,7 @@ Grouped by topic. Each entry: what was chosen, what was set aside, and why. Add 
 - **One backend, many reader types.** Any registered, authenticated reader can send taps; the event format is the shared contract.
 - **Location comes from the reader, not GPS.** Each reader is bound to one room, so no geofencing or GIS extension is needed.
 - **Schedule baseline adapted from FACSY.** Reuse its organization, place and schedule model (colleges, departments, campuses, buildings, rooms, terms, offerings, weekly meetings, dated class sessions), simplified, and drop its request workflows (F-01, leave, Zoom, QR).
+- **Web side first (2026-12-13).** Work starts on the backend and dashboard (schedule baseline, enrollment, login, matching), not the IoT side; the fake-tap script stands in for readers until then.
 - **Plantilla kept, simplified (2026-12-13).** Faculty teaching assignments (term, offering, faculty, room, weekly meetings) are entered directly, without the capstone's multi-step transaction flow. They exist to generate the dated class sessions that taps are matched against.
 - **No-class periods are modeled.** Without holidays and suspensions (which can be campus-specific or partial-day), every professor would show as absent on those days.
 - **Matching rules live in code, constraints in the database.** Keys, foreign keys and checks protect the data; the matching rule is easier to change and test in code.
