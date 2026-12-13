@@ -35,7 +35,7 @@ Two kinds of reader client use the same API: the ESP32 node (the elective delive
 
 1. **Core loop.** ESP32 + RC522 reads a UID and sends a tap; the backend logs it against an enrolled test faculty member and a registered room.
 2. **Resilience.** Local queue on the node, unique event IDs, trusted timestamps (NTP plus an optional RTC), sync after reconnect.
-3. **Schedule baseline and matching.** Terms, offerings, weekly meetings and dated class sessions; the rule that turns taps into attendance results. No-class days (holidays, suspensions) must not count as absences.
+3. **Schedule baseline and matching.** Terms, offerings, a simplified Plantilla (faculty teaching assignments entered directly), weekly meetings and dated class sessions; the rule that turns taps into attendance results. No-class days (holidays, suspensions) must not count as absences.
 4. **Web app.** Card and reader enrollment, attendance log with filters, reader health (last seen, queue size), login.
 5. **Security basics.** Per-reader credentials, TLS, replay and duplicate protection, revocable dashboard sessions, minimal personal data, role-based visibility (Chair sees a department, Dean a college).
 6. **Evaluation.** Cost per room, read reliability, offline behavior, failure cases (`evaluation.md`).
@@ -51,6 +51,7 @@ Two kinds of reader client use the same API: the ESP32 node (the elective delive
 ## Out of scope
 
 - Any change to the FACSY codebase.
+- FACSY's request workflows (F-01, leave, Zoom, QR) and the Plantilla's full transaction flow.
 - Real faculty data or real card UIDs.
 - Cracking or cloning anyone else's card, or the university's sector keys.
 
@@ -85,7 +86,7 @@ Before hardware arrives, a script that sends fake taps (bursts, duplicates, back
 ## Open questions
 
 - The elective's hardware list and rules, including AI-use disclosure.
-- Stack for firmware, backend and frontend (to be decided in this repo).
+- Stack for firmware (backend and frontend are decided; see `DECISIONS.md`).
 - Whether DLSU room PCs are locked down or reset on reboot (decides options 1, 2 and 4).
 - Who owns the entrance-reader system and whether it can share data (option 7).
 - What hardware the library room-booking pilot uses.
